@@ -61,6 +61,24 @@
   --shade: #f4ead0;
 }
 
+/* "Your turn to hire" case study: torch green on deep green-black */
+:root {
+  --t-light: #2be35a;
+  --t-night: #08200f;
+  --t-screen: #f6fcf5;
+  --t-soft: #dff3de;
+}
+:root[data-project='hire']:not([data-wireframe]) {
+  --tint: #c5f5c9;
+  --paper: #f6fcf5;
+  --ink: #08200f;
+  --pop: #2be35a;
+  --pop-text: #05702a;
+  --on-pop: #08200f;
+  --on-ink: #f6fcf5;
+  --shade: #e4f6e3;
+}
+
 /* Wireframe mode: every fill turns to paper, every shape gets an outline */
 [data-wireframe]:root {
   --tint: #fff;
@@ -79,6 +97,10 @@
   --q-leaf-light: #b5b5b5;
   --q-red-light: #8d8d8d;
   --q-jute: #efefef;
+  --t-light: #e6e6e6;
+  --t-night: #1b1b1b;
+  --t-screen: #fff;
+  --t-soft: #f7f7f7;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
