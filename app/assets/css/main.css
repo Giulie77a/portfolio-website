@@ -79,6 +79,26 @@
   --shade: #e4f6e3;
 }
 
+/* Mach Factory case study: an inspection bench, where green is only a signal */
+:root {
+  --m-green: #00bf63;
+  --m-deep: #00703a;
+  --m-ink: #101413;
+  --m-white: #fff;
+  --m-mint: #c9f2dc;
+  --m-fail: #b3261e;
+}
+:root[data-project='mach']:not([data-wireframe]) {
+  --tint: #dfe4e6;
+  --paper: #f5f7f8;
+  --ink: #101413;
+  --pop: #00bf63;
+  --pop-text: #00703a;
+  --on-pop: #101413;
+  --on-ink: #f5f7f8;
+  --shade: #e9edee;
+}
+
 /* Wireframe mode: every fill turns to paper, every shape gets an outline */
 [data-wireframe]:root {
   --tint: #fff;
@@ -101,6 +121,11 @@
   --t-night: #1b1b1b;
   --t-screen: #fff;
   --t-soft: #f7f7f7;
+  --m-green: #c4c4c4;
+  --m-deep: #1b1b1b;
+  --m-ink: #1b1b1b;
+  --m-mint: #efefef;
+  --m-fail: #1b1b1b;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
