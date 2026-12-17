@@ -1,0 +1,7 @@
+# Tells Netlify how to build the site, so there is nothing to fill in by hand
+[build]
+  command = "npm run generate"
+  publish = ".output/public"
+
+[build.environment]
+  NODE_VERSION = "24.11.1"

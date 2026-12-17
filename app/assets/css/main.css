@@ -40,6 +40,27 @@
   --shade: #fbebc0;
 }
 
+/* Qahwa case study: the header, page and footer all borrow the brand's colours */
+:root {
+  --q-dark: #2b3922;
+  --q-leaf: #467a30;
+  --q-red: #cc2718;
+  --q-cream: #fffaf0;
+  --q-leaf-light: #8fc26f;
+  --q-red-light: #f0604f;
+  --q-jute: #d8b87c;
+}
+:root[data-project='qahwa']:not([data-wireframe]) {
+  --tint: #eedfb9;
+  --paper: #fffaf0;
+  --ink: #2b3922;
+  --pop: #cc2718;
+  --pop-text: #b92012;
+  --on-pop: #fffaf0;
+  --on-ink: #fffaf0;
+  --shade: #f4ead0;
+}
+
 /* Wireframe mode: every fill turns to paper, every shape gets an outline */
 [data-wireframe]:root {
   --tint: #fff;
@@ -51,6 +72,13 @@
   --on-ink: #fff;
   --shade: #f3f3f3;
   --edge: inset 0 0 0 1.5px #1b1b1b;
+  --q-dark: #1b1b1b;
+  --q-leaf: #8d8d8d;
+  --q-red: #c4c4c4;
+  --q-cream: #fff;
+  --q-leaf-light: #b5b5b5;
+  --q-red-light: #8d8d8d;
+  --q-jute: #efefef;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
