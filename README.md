@@ -26,7 +26,8 @@ Save it as `public/cv.pdf`. A "Download my CV" button then appears on the About 
 | --- | --- |
 | Name, email, social links | `app/utils/site.ts` |
 | Homepage text and stickers | `app/pages/index.vue`, `app/components/HomeHero.vue` |
-| About text and photo | `app/pages/about.vue` |
+| About text (the slider bio) | `app/components/BioSlider.vue` |
+| "Things I stand by" | `app/pages/about.vue` |
 | Process steps | `app/components/UserFlow.vue` |
 | Colours | `app/assets/css/main.css` and `app/composables/useLook.ts` |
 
