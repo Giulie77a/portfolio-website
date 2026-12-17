@@ -8,7 +8,7 @@ export const site = {
   cv: { url: '/cv.pdf', filename: 'Giulietta-Motolese-CV.pdf' },
   // Leave a url empty and that link stays hidden
   socials: [
-    { label: 'LinkedIn', url: '' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/giuliettamotolese' },
     { label: 'Instagram', url: '' },
     { label: 'Behance', url: '' },
     { label: 'Dribbble', url: '' },
