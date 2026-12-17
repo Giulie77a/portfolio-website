@@ -5,7 +5,7 @@ category: Brand identity
 year: 2025
 cover: /work/mach-factory/cover.jpg
 coverAlt: A large green gear with one tooth taken out so it reads as the letter C, on a light grey background with measuring lines
-order: 2
+order: 3
 role: UX/UI and graphic designer
 ---
 

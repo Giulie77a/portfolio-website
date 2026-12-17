@@ -99,6 +99,27 @@
   --shade: #e9edee;
 }
 
+/* Cravo case study: apricot by day, deep green by night, and one orange seat */
+:root {
+  --c-apricot: #ffb889;
+  --c-orange: #f47b3f;
+  --c-burnt: #a83a0c;
+  --c-night: #1c2b1b;
+  --c-cream: #fff6ec;
+  --c-sand: #ffe6d3;
+  --c-leaf: #c9d88f;
+}
+:root[data-project='cravo']:not([data-wireframe]) {
+  --tint: #ffb889;
+  --paper: #fff6ec;
+  --ink: #1c2b1b;
+  --pop: #f47b3f;
+  --pop-text: #a83a0c;
+  --on-pop: #1c2b1b;
+  --on-ink: #fff6ec;
+  --shade: #ffe6d3;
+}
+
 /* Wireframe mode: every fill turns to paper, every shape gets an outline */
 [data-wireframe]:root {
   --tint: #fff;
@@ -126,6 +147,13 @@
   --m-ink: #1b1b1b;
   --m-mint: #efefef;
   --m-fail: #1b1b1b;
+  --c-apricot: #f3f3f3;
+  --c-orange: #c4c4c4;
+  --c-burnt: #1b1b1b;
+  --c-night: #1b1b1b;
+  --c-cream: #fff;
+  --c-sand: #f3f3f3;
+  --c-leaf: #e6e6e6;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

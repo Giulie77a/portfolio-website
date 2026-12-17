@@ -5,7 +5,7 @@ category: Brand identity
 year: 2025
 cover: /work/qahwa/cover.jpg
 coverAlt: A jute coffee sack printed with the Qahwa symbol, a red cherry inside a Q with a leaf for a tail
-order: 1
+order: 2
 role: UX/UI and graphic designer
 ---
 

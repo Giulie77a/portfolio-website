@@ -5,7 +5,7 @@ category: Mobile app
 year: 2025
 cover: /work/hire/cover.jpg
 coverAlt: A phone showing the app's home screen, which asks What needs you today, on a bright green background
-order: 0
+order: 1
 role: UX/UI designer
 ---
 
