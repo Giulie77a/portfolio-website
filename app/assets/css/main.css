@@ -120,6 +120,29 @@
   --shade: #ffe6d3;
 }
 
+/* Overlap case study: the sky is the colour system, and the sun is the accent */
+:root {
+  --o-sun: #ffcf33;
+  --o-moon: #fff1c4;
+  --o-night: #1b1445;
+  --o-ink: #1f1546;
+  --o-cream: #fff6ef;
+  --o-day: #82d2f6;
+  --o-dawn: #ffc4c6;
+  --o-dusk: #d3aef0;
+  --o-coral: #ff7f73;
+}
+:root[data-project='overlap']:not([data-wireframe]) {
+  --tint: #82d2f6;
+  --paper: #fff6ef;
+  --ink: #1f1546;
+  --pop: #ffcf33;
+  --pop-text: #6b2c91;
+  --on-pop: #1f1546;
+  --on-ink: #fff6ef;
+  --shade: #f8e4ee;
+}
+
 /* Wireframe mode: every fill turns to paper, every shape gets an outline */
 [data-wireframe]:root {
   --tint: #fff;
@@ -154,6 +177,15 @@
   --c-cream: #fff;
   --c-sand: #f3f3f3;
   --c-leaf: #e6e6e6;
+  --o-sun: #e6e6e6;
+  --o-moon: #fff;
+  --o-night: #1b1b1b;
+  --o-ink: #1b1b1b;
+  --o-cream: #fff;
+  --o-day: #f3f3f3;
+  --o-dawn: #e6e6e6;
+  --o-dusk: #c4c4c4;
+  --o-coral: #8d8d8d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
