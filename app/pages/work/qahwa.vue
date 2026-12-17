@@ -156,7 +156,7 @@ onUnmounted(() => {
 
 <style scoped>
 .block { margin-top: var(--gap-section); }
-.lead { font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.3; font-weight: 500; max-width: 36rem; text-wrap: pretty; }
+.lead { font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.3; font-weight: 500; text-wrap: pretty; }
 .photo { overflow: hidden; background: var(--shade); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -185,7 +185,7 @@ dt { opacity: 0.8; font-size: 0.95rem; } dd { font-weight: 600; }
 .pair { display: grid; grid-template-columns: 1fr 1.45fr; gap: 1rem; }
 .panel { border-radius: calc(var(--radius) * 1.4); padding: clamp(1.5rem, 3vw, 2.75rem); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; background: var(--shade); box-shadow: var(--edge); }
 .panel h2 { font: 800 clamp(2rem, 3.4vw, 3.2rem)/1 var(--display); font-variation-settings: 'wdth' 80; }
-.panel p { margin-top: 0.75rem; max-width: 34rem; font-size: 1.15rem; }
+.panel p { margin-top: 0.75rem; font-size: 1.15rem; }
 .panel .note { font-size: 1rem; }
 .old img { width: min(100%, 22rem); height: auto; margin-block: auto; }
 .new { background: var(--q-dark); color: var(--q-cream); }
