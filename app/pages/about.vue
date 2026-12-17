@@ -30,7 +30,7 @@ const beliefs = [
         <div class="text">
           <p class="lead">I’m a {{ site.role }}. I take complicated things and make them feel simple to the people using them.</p>
           <p>I like the early part, when nobody is sure what the thing is yet, and the very last part, when we’re arguing about four pixels. I’m happy in the middle too.</p>
-          <PillLink :to="mailto">Say hello</PillLink>
+          <div class="actions"><PillLink :to="mailto">Say hello</PillLink><CvLink tone="paper" /></div>
         </div>
       </div>
     </section>
@@ -56,6 +56,7 @@ const beliefs = [
 .mark { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
 .text { display: grid; gap: 1.5rem; max-width: 36rem; font-size: 1.15rem; }
 .lead { font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.15; font-weight: 550; letter-spacing: -0.02em; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .beliefs { margin-top: var(--gap-section); }
 dl { margin-top: clamp(2rem, 4vw, 3.5rem); }
 dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; padding-block: 1.75rem; border-top: 2px solid var(--ink); }

@@ -16,6 +16,10 @@ npm run generate   # static site in .output/public
 
 The "Nothing here yet" panel disappears once there is one project. The homepage shows the first six, sorted by `order`.
 
+## Add your CV
+
+Save it as `public/cv.pdf`. A "Download my CV" button then appears on the About page and in the footer. Without the file, the buttons stay hidden. To update it, replace the file.
+
 ## Change things
 
 | What | Where |

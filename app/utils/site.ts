@@ -3,8 +3,9 @@ export const site = {
   firstName: 'Giulietta',
   lastName: 'Motolese',
   role: 'UI/UX designer',
-  // TODO: replace with the address you want visitors to write to
-  email: 'hello@example.com',
+  email: 'giuliettamotolese@gmail.com',
+  // Save your CV as public/cv.pdf and the download buttons appear by themselves
+  cv: { url: '/cv.pdf', filename: 'Giulietta-Motolese-CV.pdf' },
   // Leave a url empty and that link stays hidden
   socials: [
     { label: 'LinkedIn', url: '' },

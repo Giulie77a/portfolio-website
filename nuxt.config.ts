@@ -1,3 +1,8 @@
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+const cvFile = fileURLToPath(new URL('./public/cv.pdf', import.meta.url))
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   future: { compatibilityVersion: 4 },
@@ -7,6 +12,9 @@ export default defineNuxtConfig({
     '@fontsource-variable/instrument-sans/index.css',
     '~/assets/css/main.css',
   ],
+  // The CV buttons only show when the file is there
+  runtimeConfig: { public: { hasCv: existsSync(cvFile) } },
+  watch: [cvFile],
   content: {
     // Uses the SQLite built into Node 22.13+, so there is nothing native to compile
     experimental: { sqliteConnector: 'native' },

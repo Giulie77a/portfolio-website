@@ -10,6 +10,7 @@ const year = new Date().getFullYear()
       <div class="side">
         <p>Tell me what you’re making and where you’re stuck. Half an idea is fine.</p>
         <PillLink :to="mailto" tone="paper">{{ site.email }}</PillLink>
+        <CvLink />
         <ul v-if="links.length">
           <li v-for="l in links" :key="l.label"><a :href="l.url" target="_blank" rel="noopener">{{ l.label }} <IconArrow /></a></li>
         </ul>
