@@ -79,7 +79,7 @@ const story = computed(() => {
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: center; padding: 0.3rem 0.35rem; border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
 th { font-weight: 600; } th:first-child { text-align: left; white-space: nowrap; }
-.c { display: inline-grid; color: #1f1546; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font-weight: 650; background: var(--o-coral); }
+.c { display: inline-grid; color: var(--o-ink); place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font-weight: 650; background: var(--o-coral); }
 .none { background: none; color: inherit; } .most { background: var(--o-dusk); } .sleep { background: var(--o-night); color: var(--o-cream); }
 .note { margin-top: 1.25rem; font-size: 1.05rem; max-width: 46rem; text-wrap: pretty; }
 @media (max-width: 600px) {

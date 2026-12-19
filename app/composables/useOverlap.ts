@@ -139,6 +139,17 @@ function createOverlap() {
     team.value = starters.map((p) => ({ ...p }))
     homeId.value = 'noor'
     minutes.value = 960
+    said.value = ''
+  }
+
+  /** Three people whose nights cover the whole day, so every time wakes somebody. */
+  function tryHopeless() {
+    glide?.kill()
+    team.value = [['leo', 'Leo', 'Los Angeles', 1], ['noor', 'Noor', 'London', 0], ['mei', 'Mei', 'Taipei', 3]]
+      .map(([id, name, city, look]) => ({ id, name, city, zone: zoneOf(city as string), start: 540, end: 1020, look }) as Teammate)
+    homeId.value = 'noor'
+    minutes.value = fair.value.minutes
+    said.value = fairWhy.value
   }
 
   onMounted(() => {
@@ -149,7 +160,7 @@ function createOverlap() {
   })
   onUnmounted(() => glide?.kill())
 
-  return { team, day, minutes, home, homeId, dark, sky, rooms, summary, verdict, fair, isFair, fairWhy, hopeless, said, inviteText, insteadText, hasYou, goTo, setMinutes, findFair, follow, addTeammate, addYou, remove, moveTo, reset }
+  return { team, day, minutes, home, homeId, dark, sky, rooms, summary, verdict, fair, isFair, fairWhy, hopeless, said, inviteText, insteadText, hasYou, goTo, setMinutes, findFair, follow, addTeammate, addYou, remove, moveTo, reset, tryHopeless }
 }
 
 export type Overlap = ReturnType<typeof createOverlap>

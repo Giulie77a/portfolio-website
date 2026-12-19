@@ -5,8 +5,6 @@ useHead({ htmlAttrs: { 'data-project': 'overlap' } })
 
 const { wireframe, setWireframe } = useLook()
 const o = provideOverlap()
-// Shown on your computer only, never on the published site
-const todo = import.meta.dev ? 'Only you can see this box. This is the first version: the hero, the tool and the eight weeks. The case study, the card and the cover come after your feedback. Please confirm the Role text at the top.' : ''
 </script>
 
 <template>
@@ -31,14 +29,10 @@ const todo = import.meta.dev ? 'Only you can see this box. This is the first ver
       </div>
     </header>
 
+    <OverlapExample class="part" />
     <OverlapPlanner class="part" />
     <OverlapWeeks class="part" />
-
-    <section class="wrap part">
-      <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
-      <PillLink to="/work">Back to all work</PillLink>
-      <p class="credits">The people here are invented.</p>
-    </section>
+    <OverlapStory />
   </article>
 </template>
 
@@ -64,8 +58,6 @@ dt { font-size: 0.95rem; } dd { font-weight: 600; text-wrap: pretty; }
 .under button { flex: none; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 99px; background: var(--o-sun); color: var(--o-ink); font-weight: 600; }
 .under :focus-visible { outline-color: var(--o-sun); }
 :root[data-wireframe] .hero { --sky: #fff !important; --fg: #1b1b1b; }
-.todo { margin-bottom: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed var(--ink); border-radius: var(--radius); max-width: 44rem; }
-.credits { margin-top: 1.5rem; font-size: 0.95rem; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 6.5rem; }
   .words { padding-bottom: 0; } .stage { max-width: 40rem; justify-self: center; }

@@ -22,7 +22,7 @@ onUnmounted(() => clearTimeout(timer))
   <section class="planner" :class="{ dark: o.dark.value }" :style="{ '--sky': o.sky.value }" aria-labelledby="planner-title">
     <div class="wrap">
       <div class="top">
-        <h2 id="planner-title" class="display">Now put your team in</h2>
+        <h2 id="planner-title" class="display" tabindex="-1">Now put your team in</h2>
         <p class="lead">Change the cities and hours, or add yourself. Every room shows what a one-hour meeting costs that person.</p>
       </div>
 
