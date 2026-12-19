@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const description = 'A support inbox where AI writes the first reply and a person decides what leaves. Flip the switch to see it done badly.'
-useSeoMeta({ title: 'Draft, Don’t Send', description })
+const description = 'A support inbox where every AI reply starts as a draft, and nothing leaves without a person. Flip the switch to see it done badly.'
+useSeoMeta({ title: 'Draft, Don’t Send', description, ogImage: '/work/draft-dont-send/cover.jpg' })
 useHead({ htmlAttrs: { 'data-project': 'draft' } })
 
 const { wireframe, setWireframe } = useLook()
@@ -11,7 +11,7 @@ const d = useDraft('careful', 'refund')
   <article class="dds">
     <header class="hero wrap">
       <div class="words">
-        <h1 class="display"><span>Draft, Don’t Send:</span> you get the last word</h1>
+        <h1 class="display"><span>Draft, Don’t Send:</span> the AI writes, you decide</h1>
         <p class="lead">{{ description }}</p>
         <dl>
           <div><dt>Role</dt><dd>Concept, design direction and review. Built with AI (Claude).</dd></div>
@@ -25,7 +25,9 @@ const d = useDraft('careful', 'refund')
       </div>
     </header>
 
+    <DraftSame class="part" />
     <DraftShift class="part" />
+    <DraftStory />
   </article>
 </template>
 
