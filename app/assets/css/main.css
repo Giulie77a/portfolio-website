@@ -143,6 +143,25 @@
   --shade: #f8e4ee;
 }
 
+/* One Kit, Every Brand: a neutral bench, so the visitor's brand can shine. Pink belongs to the kit's own tools */
+:root {
+  --k-tool: #ff6bb0;
+  --k-liquid: #ffd9ea;
+  --k-bench: #dddcd8;
+  --k-sheet: #fff;
+  --k-line: #8a8884;
+}
+:root[data-project='kit']:not([data-wireframe]) {
+  --tint: #efeeeb;
+  --paper: #fcfcfb;
+  --ink: #19181b;
+  --pop: #ff6bb0;
+  --pop-text: #a80a5c;
+  --on-pop: #19181b;
+  --on-ink: #fcfcfb;
+  --shade: #efeeeb;
+}
+
 /* Wireframe mode: every fill turns to paper, every shape gets an outline */
 [data-wireframe]:root {
   --tint: #fff;
@@ -186,6 +205,11 @@
   --o-dawn: #e6e6e6;
   --o-dusk: #c4c4c4;
   --o-coral: #8d8d8d;
+  --k-tool: #e6e6e6;
+  --k-liquid: #fff;
+  --k-bench: #f3f3f3;
+  --k-sheet: #fff;
+  --k-line: #8d8d8d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
