@@ -4,7 +4,7 @@ description: A meeting planner for remote teams that shows people, not hours. Dr
 category: Web app, concept
 year: 2026
 cover: /work/overlap/cover.jpg
-coverAlt: Two round windows that overlap. Someone is awake in the blue daylight window, someone is asleep in the dark night window, and the shared part is sunny yellow
+coverAlt: A phone between a sunny sky and a starry night. The app shows four people in their rooms at 16:00 in Amsterdam, two working, one winding down and one asleep
 order: -1
 role: Concept, design direction and review
 ---

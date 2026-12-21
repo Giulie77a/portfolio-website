@@ -4,7 +4,7 @@ description: A support inbox where every AI reply starts as a draft, and nothing
 category: Web app, concept
 year: 2026
 cover: /work/draft-dont-send/cover.jpg
-coverAlt: A white message bubble on a yellow background. Two lines are pink, one is outlined, and a large dark pause button sits on its corner
+coverAlt: A support inbox on a tablet. In front of it, an enlarged AI sentence in pink says You’ll get a full refund of €89, next to a large dark pause button
 order: -3
 role: Concept, design direction and review
 ---

@@ -4,7 +4,7 @@ description: A new identity for a company that sells green coffee to roasters, f
 category: Brand identity
 year: 2025
 cover: /work/qahwa/cover.jpg
-coverAlt: A jute coffee sack printed with the Qahwa symbol, a red cherry inside a Q with a leaf for a tail
+coverAlt: A dark green trade-fair stand with the Qahwa logo, the line From the coffee belt to your best blend, and a jute coffee sack
 order: 2
 role: UX/UI and graphic designer
 ---

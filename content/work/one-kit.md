@@ -4,7 +4,7 @@ description: A small design system that lets a brand be itself without becoming 
 category: Design system, concept
 year: 2026
 cover: /work/one-kit/cover.jpg
-coverAlt: A pink spirit level lying perfectly straight on three very different buttons, one square and navy, one round and lime, one soft and green
+coverAlt: The same checkout on three devices, styled for a bookshop, a sneaker shop and a bank, with a pink spirit level lying perfectly straight across them
 order: -2
 role: Concept, design direction and review
 ---

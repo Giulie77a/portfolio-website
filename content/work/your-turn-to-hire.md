@@ -4,7 +4,7 @@ description: A recruitment app that always tells you when it’s your turn. The 
 category: Mobile app
 year: 2025
 cover: /work/hire/cover.jpg
-coverAlt: A phone showing the app's home screen, which asks What needs you today, on a bright green background
+coverAlt: Three phones in a bright green beam of light. The middle one shows the home screen, which asks What needs you today
 order: 1
 role: UX/UI designer
 ---

@@ -4,7 +4,7 @@ description: The first identity for a design agency in Rome, put through four te
 category: Brand identity
 year: 2025
 cover: /work/mach-factory/cover.jpg
-coverAlt: A large green gear with one tooth taken out so it reads as the letter C, on a light grey background with measuring lines
+coverAlt: Mach Factory letterhead, business cards and website on a phone, on a pale green background with leaf shadows
 order: 3
 role: UX/UI and graphic designer
 ---
