@@ -143,6 +143,25 @@
   --shade: #f8e4ee;
 }
 
+/* "Draft, Don't Send" case study: yellow desk, white paper, and pink only for what the AI wrote */
+:root {
+  --d-ai: #ffb8d9;
+  --d-sheet: #fff;
+  --d-desk: #f6f5e8;
+  --d-line: #d9d7c4;
+  --d-warn: #fbf6b4;
+}
+:root[data-project='draft']:not([data-wireframe]) {
+  --tint: #f2ee9b;
+  --paper: #fdfcf1;
+  --ink: #1d2026;
+  --pop: #e6dc3c;
+  --pop-text: #5f5800;
+  --on-pop: #1d2026;
+  --on-ink: #fdfcf1;
+  --shade: #f3f1d4;
+}
+
 /* One Kit, Every Brand: a neutral bench, so the visitor's brand can shine. Pink belongs to the kit's own tools */
 :root {
   --k-tool: #ff6bb0;
@@ -205,6 +224,11 @@
   --o-dawn: #e6e6e6;
   --o-dusk: #c4c4c4;
   --o-coral: #8d8d8d;
+  --d-ai: #ececec;
+  --d-sheet: #fff;
+  --d-desk: #f7f7f7;
+  --d-line: #c4c4c4;
+  --d-warn: #fff;
   --k-tool: #e6e6e6;
   --k-liquid: #fff;
   --k-bench: #f3f3f3;

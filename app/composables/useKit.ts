@@ -8,6 +8,21 @@ const mistakes: Partial<Theme>[] = [
   { brand: '#ffb3c7', onButton: 'white', page: 'warm' },
 ]
 
+/** The only place where tokens become CSS variables. `grey` is the wireframe view. */
+export function varsOf(theme: Theme, grey: boolean) {
+  const t = tokensOf(theme)
+  const f = fonts[theme.font]
+  const c = grey
+    ? { brand: '#e6e6e6', 'on-brand': '#1b1b1b', button: '#1b1b1b', 'on-button': '#ffffff', link: '#1b1b1b', selected: '#1b1b1b', 'on-selected': '#ffffff', focus: '#1b1b1b', page: '#ffffff', raised: '#f3f3f3', ink: '#1b1b1b', soft: '#4a4a4a', border: '#1b1b1b', error: '#1b1b1b' }
+    : { brand: t.brand, 'on-brand': t.onBrand, button: t.button, 'on-button': t.onButton, link: t.link, selected: t.selected, 'on-selected': t.onSelected, focus: t.focus, page: t.page, raised: t.raised, ink: t.ink, soft: t.soft, border: t.border, error: t.error }
+  return {
+    ...Object.fromEntries(Object.entries(c).map(([k, v]) => [`--kt-${k}`, v])),
+    '--kt-round': `${t.round}px`, '--kt-size': `${t.size}px`, '--kt-gap': `${t.gap}px`, '--kt-px': String(t.size), '--kt-gap-px': String(t.gap),
+    '--kt-head': `'${f.head}', sans-serif`, '--kt-text': `'${f.text}', sans-serif`,
+    '--kt-weight': String(f.weight), '--kt-scale': String(f.scale),
+  }
+}
+
 /** One theme, shared by every part of the page. Nothing is stored or sent. */
 function createKit() {
   const { wireframe } = useLook()
@@ -26,20 +41,7 @@ function createKit() {
   /** How far the bubble drifts: 0 is level, 1 is the end of the tube. */
   const lean = computed(() => (problems.value.length ? Math.min(1, 0.5 + problems.value.length * 0.12) : advice.value.length ? 0.2 : 0))
 
-  const vars = computed(() => {
-    const t = tokens.value
-    const grey = wireframe.value
-    const f = fonts[theme.value.font]
-    const c = grey
-      ? { brand: '#e6e6e6', 'on-brand': '#1b1b1b', button: '#1b1b1b', 'on-button': '#ffffff', link: '#1b1b1b', selected: '#1b1b1b', 'on-selected': '#ffffff', focus: '#1b1b1b', page: '#ffffff', raised: '#f3f3f3', ink: '#1b1b1b', soft: '#4a4a4a', border: '#1b1b1b', error: '#1b1b1b' }
-      : { brand: t.brand, 'on-brand': t.onBrand, button: t.button, 'on-button': t.onButton, link: t.link, selected: t.selected, 'on-selected': t.onSelected, focus: t.focus, page: t.page, raised: t.raised, ink: t.ink, soft: t.soft, border: t.border, error: t.error }
-    return {
-      ...Object.fromEntries(Object.entries(c).map(([k, v]) => [`--kt-${k}`, v])),
-      '--kt-round': `${t.round}px`, '--kt-size': `${t.size}px`, '--kt-gap': `${t.gap}px`, '--kt-px': String(t.size), '--kt-gap-px': String(t.gap),
-      '--kt-head': `'${f.head}', sans-serif`, '--kt-text': `'${f.text}', sans-serif`,
-      '--kt-weight': String(f.weight), '--kt-scale': String(f.scale),
-    }
-  })
+  const vars = computed(() => varsOf(theme.value, wireframe.value))
 
   let wanted: Theme['font'] = theme.value.font
   /** Change anything. A new colour starts clean, because old fixes belonged to the old colour. */

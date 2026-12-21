@@ -34,6 +34,7 @@ provideKit()
     <KitCompare class="part" />
     <KitFlow class="part" />
     <KitChart class="part" />
+    <KitDraw class="part" />
     <KitStory class="part" part="decisions" />
     <KitParts class="part" />
     <KitStory class="part" part="results" />

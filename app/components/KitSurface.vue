@@ -1,6 +1,11 @@
 <script setup lang="ts">
-/** Everything inside this box reads the theme. It is the only place where tokens become CSS. */
-const { vars } = useKit()
+import { varsOf } from '~/composables/useKit'
+import type { Theme } from '~/utils/kit'
+/** Everything inside this box reads the visitor's theme, or a fixed one if you pass it. */
+const props = defineProps<{ theme?: Theme }>()
+const kit = useKit()
+const { wireframe } = useLook()
+const vars = computed(() => (props.theme ? varsOf(props.theme, wireframe.value) : kit.vars.value))
 </script>
 
 <template><div class="kt" :style="vars"><slot /></div></template>
