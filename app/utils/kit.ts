@@ -197,10 +197,19 @@ export function runChecks(theme: Theme, smallest = theme.size): Check[] {
   ]
 }
 
-/** What a fix would do, without doing it. */
-export function fixFor(theme: Theme, id: string): { patch: Partial<Theme>; said: string; from?: string; to?: string } | null {
+/**
+ * What a fix would do, without doing it.
+ * For a button the words change first, so the brand colour can stay. Black or white always works (see `strongest`).
+ * `keepWords` moves the button colour instead, for brands that insist on their text colour.
+ */
+export function fixFor(theme: Theme, id: string, keepWords = false): { patch: Partial<Theme>; said: string; from?: string; to?: string } | null {
   const t = tokensOf(theme)
   if (id === 'size') return { patch: { size: COMFY }, said: `Controls are now ${COMFY} px high.` }
+  if (id === 'button' && !keepWords) {
+    const to = strongest(t.button)
+    const word = to === '#ffffff' ? 'white' : 'black'
+    return { patch: { onButton: word }, said: `Button text is now ${word}, and the colour stays. Now ${ratioText(contrast(to, t.button))}.`, from: t.onButton, to }
+  }
   const jobs: Record<string, [ColourToken, string, number, string]> = {
     button: ['button', t.onButton, 4.5, 'Button colour'],
     link: ['link', t.page, 4.5, 'Link colour'],

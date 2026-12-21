@@ -1,5 +1,5 @@
 import type { InjectionKey } from 'vue'
-import { brands, fixFor, fonts, isHex, runChecks, strongest, tokenFile, tokensOf, type Brand, type Theme } from '~/utils/kit'
+import { brands, fixFor, fonts, isHex, runChecks, tokenFile, tokensOf, type Brand, type Theme } from '~/utils/kit'
 
 // Three ways to go wrong, all of them common
 const mistakes: Partial<Theme>[] = [
@@ -70,8 +70,8 @@ function createKit() {
     return isHex(hex)
   }
 
-  function fix(id: string) {
-    const f = fixFor(theme.value, id)
+  function fix(id: string, keepWords = false) {
+    const f = fixFor(theme.value, id, keepWords)
     if (!f) return
     theme.value = { ...theme.value, ...f.patch }
     said.value = f.said
@@ -81,20 +81,6 @@ function createKit() {
     for (const c of problems.value) fix(c.id)
     said.value = `${n} ${n === 1 ? 'thing' : 'things'} fixed. The brand colour itself didn’t change.`
   }
-  /** Often the kinder fix: keep the colour and change the words on it. */
-  const otherWords = computed(() => {
-    const t = theme.value
-    const other = t.onButton === 'white' ? 'black' : 'white'
-    const works = strongest(tokens.value.button) === (other === 'white' ? '#ffffff' : '#000000')
-    return checks.value.find((c) => c.id === 'button')!.state === 'fail' && works ? other : null
-  })
-  function swapWords() {
-    const to = otherWords.value
-    if (!to) return
-    theme.value = { ...theme.value, onButton: to }
-    said.value = `Button text is now ${to}, and the colour stays.`
-  }
-
   let next = 0
   function breakIt() {
     set(mistakes[next++ % mistakes.length]!)
@@ -109,7 +95,7 @@ function createKit() {
     said.value = 'Your tokens are downloaded.'
   }
 
-  return { theme, brand, brandId, tokens, checks, problems, advice, passing, lean, vars, said, measured, otherWords, set, setBrand, setHex, fix, fixAll, swapWords, breakIt, download }
+  return { theme, brand, brandId, tokens, checks, problems, advice, passing, lean, vars, said, measured, set, setBrand, setHex, fix, fixAll, breakIt, download }
 }
 
 export type Kit = ReturnType<typeof createKit>

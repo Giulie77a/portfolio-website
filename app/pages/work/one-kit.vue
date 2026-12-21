@@ -31,8 +31,19 @@ provideKit()
         <div class="bench"><KitTools /><KitCheckout measure /></div>
       </section>
     </header>
-    <KitChart class="part" />
     <KitCompare class="part" />
+    <KitFlow class="part" />
+    <KitChart class="part" />
+    <KitStory class="part" part="decisions" />
+    <KitParts class="part" />
+    <KitStory class="part" part="results" />
+
+    <section class="wrap part lesson">
+      <h2>What I’d tell a friend</h2>
+      <WordFill text="A rule that only says no gets ignored. Make one that hands you the fix." />
+      <PillLink to="/work">Back to all work</PillLink>
+      <p class="credits">One Kit, Every Brand is a self-initiated concept. The shops are invented. The fonts are Young Serif, Karla, Dela Gothic One, Outfit and IBM Plex Sans, all free.</p>
+    </section>
   </article>
 </template>
 
@@ -50,6 +61,8 @@ dt { font-size: 0.95rem; } dd { font-weight: 600; text-wrap: pretty; }
 .switch[aria-checked='true'] i::after { translate: 1.4rem; }
 .stage { min-width: 0; }
 .bench { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.1rem; margin-top: 0.35rem; padding: 1.1rem; border-radius: calc(var(--radius) * 1.6); background: var(--k-bench); box-shadow: var(--edge); }
+.lesson { display: grid; justify-items: center; gap: 2.5rem; text-align: center; } .lesson > h2 { font-size: 1.35rem; font-weight: 600; }
+.credits { font-size: 0.95rem; max-width: 46rem; text-wrap: pretty; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 5.5rem; } .words { position: static; }
   .bench { display: flex; flex-direction: column-reverse; gap: 0.6rem; padding: 0.6rem; }

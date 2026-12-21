@@ -63,6 +63,18 @@ test('every failure can be fixed, for any brand colour on any page', () => {
     assert.equal(t.brand, brand)
   }
 })
+test('buttons: the words change first, and keeping the words moves the colour instead', () => {
+  const t: Theme = { ...brands[0]!.theme, brand: '#ffd400', onButton: 'white' }
+  assert.deepEqual(fixFor(t, 'button')!.patch, { onButton: 'black' })
+  const kept = fixFor(t, 'button', true)!
+  assert.ok(contrast(kept.to!, '#ffffff') >= 4.5)
+  assert.equal(kept.patch.onButton, undefined)
+})
+test('no single colour can carry white words and be a link on the dark page', () => {
+  for (const c of all) assert.ok(!(contrast(c, '#ffffff') >= 4.5 && contrast(c, pages.dark.page) >= 4.5), c)
+  // Not only for the samples: the lightest colour under white text is still too dark for the page
+  assert.ok(1.05 / 4.5 - 0.05 < 4.5 * (luminance(pages.dark.page) + 0.05) - 0.05)
+})
 test('size: 23 fails, 24 is allowed, 44 is comfortable', () => {
   const at = (size: number) => runChecks({ ...brands[0]!.theme, size }).find((c) => c.id === 'size')!.state
   assert.deepEqual([23, 24, 43, 44].map(at), ['fail', 'advice', 'advice', 'pass'])
