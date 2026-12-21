@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { skyAt, type Mood } from '~/utils/overlap'
-/** The case study below the tool: three decisions, the small design system, and what isn't known yet. */
+/** The case study below the tool: three decisions and the small design system. */
 const o = useOverlap()
-const todo = import.meta.dev ? 'Only you can see this box. Run five short tests with people who work in different countries, then replace the “Not tested yet” lines with what really happened.' : ''
 
 async function showHopeless() {
   o.tryHopeless()
@@ -18,11 +17,6 @@ const sky = Array.from({ length: 48 }, (_, i) => skyAt(i * 30))
 const moods: { mood: Mood; at: number; name: string }[] = [
   { mood: 'asleep', at: 120, name: 'Asleep' }, { mood: 'waking', at: 435, name: 'Waking up' }, { mood: 'working', at: 690, name: 'Working' },
   { mood: 'free', at: 1110, name: 'Free time' }, { mood: 'winding', at: 1320, name: 'Winding down' },
-]
-const windows = [
-  { head: 'Light on', sub: 'Checked', lit: true, items: ['Clock changes, half-hour zones and night shifts, with 16 automatic tests', 'The sun works with a pointer and with the arrow keys', 'Text on the sky has at least 7:1 contrast at every hour'] },
-  { head: 'Light on, curtains closed', sub: 'My opinion', items: ['Waking someone costs 8 points and a late evening costs 3', 'Protecting the person worst off matters more than the total', 'Six people is enough for one building'] },
-  { head: 'Still dark', sub: 'Not tested yet', dark: true, items: ['Can people find a time for their own team without help?', 'Would they choose the same prices?', 'Do the rooms help them decide, or are they only nice to look at?'] },
 ]
 </script>
 
@@ -83,15 +77,6 @@ const windows = [
       </div>
     </section>
 
-    <section class="part unknown">
-      <div class="wrap">
-        <h2 class="display">Some windows are still dark</h2>
-        <p class="lead">Overlap is a concept. This is what I checked, what’s only my opinion, and what I’d ask five people in different countries.</p>
-        <div class="windows"><section v-for="w in windows" :key="w.sub" :class="{ lit: w.lit, dark: w.dark }"><h3>{{ w.sub }}</h3><p>{{ w.head }}</p><ul><li v-for="i in w.items" :key="i">{{ i }}</li></ul></section></div>
-        <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
-      </div>
-    </section>
-
     <section class="wrap part lesson">
       <h2>What I’d tell a friend</h2>
       <WordFill text="Before you ask what time works, ask who’s paying for it." />
@@ -137,17 +122,10 @@ const windows = [
 .people > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .people svg { width: 100%;} .people svg { background: var(--o-day); border-radius: 50%; box-shadow: var(--edge); }
 .twins { display: grid; gap: 0.75rem; }
 
-.unknown { background: var(--o-night); color: var(--o-cream); padding-block: clamp(4rem, 9vw, 8rem); }
-.windows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.windows section { background: var(--o-dusk); color: var(--o-ink); border-radius: calc(var(--radius) * 1.4); padding: clamp(1.5rem, 2.5vw, 2.25rem); }
-.windows .lit { background: var(--o-sun); } .windows .dark { background: none; color: var(--o-cream); box-shadow: inset 0 0 0 2px var(--o-cream); }
-.windows h3 { font: 800 2rem/1 var(--display); font-variation-settings: 'wdth' 80; } .windows section > p { margin-top: 0.35rem; }
-.windows li { padding-top: 0.9rem; margin-top: 0.9rem; border-top: 1.5px solid currentColor; font-size: 1.1rem; font-weight: 550; text-wrap: pretty; }
-.todo { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed currentColor; border-radius: var(--radius); max-width: 44rem; }
 .lesson { display: grid; justify-items: center; gap: 2.5rem; text-align: center; } .lesson > h2 { font-size: 1.35rem; font-weight: 600; }
 .credits { font-size: 0.95rem; }
 @media (max-width: 900px) {
-  .decision, .kit, .windows { grid-template-columns: minmax(0, 1fr); } .two .why { order: 0; }
+  .decision, .kit { grid-template-columns: minmax(0, 1fr); } .two .why { order: 0; }
   .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { DraftState } from '~/composables/useDraft'
-/** Everything after the shift: decisions, states, patterns, what isn't tested, and the lesson. */
-// Shown on your computer only, never on the published site
-const todo = import.meta.dev ? 'Only you can see this box. Find five people who answer customers for a living, give them the same shift, and replace the questions here with what really happened.' : ''
+/** Everything after the shift: decisions, states, patterns and the lesson. */
 
 const hax = 'https://www.microsoft.com/en-us/haxtoolkit/library/'
 const pair = 'https://pair.withgoogle.com/guidebook-v2/chapter/'
@@ -46,12 +44,6 @@ const states: { name: string; text: string; id: string; set?: (d: DraftState) =>
   { name: 'Sent', text: 'Appears when the reply has really left, not when you press the button.', id: 'bulb', set: (d) => { d.send(); d.release() } },
 ]
 
-const tests = [
-  { q: 'Do people read the warning, or click past it?', how: 'Give five agents the same five messages. Count how many flagged sentences go out unread.', change: 'If two or more send one without reading, the warning has to work harder.' },
-  { q: 'Does anybody open the receipt?', how: 'Don’t mention it. Watch if they open it, and when.', change: 'If nobody does, sources should sit next to the doubtful sentence only.' },
-  { q: 'Do they still check after ten good drafts?', how: 'Use a longer shift, with the first mistake near the end.', change: 'If they stop checking, “Sure” is too comfortable.' },
-  { q: 'Is “on hold” clear, or does it feel slow?', how: 'Ask them when they think the customer got the reply.', change: 'If they guess wrong, the wording isn’t good enough.' },
-]
 const warnings = ['Conflicts with a policy', 'Nothing backs this up', 'Not true yet', 'Probably misread']
 </script>
 
@@ -122,17 +114,6 @@ const warnings = ['Conflicts with a policy', 'Nothing backs this up', 'Not true 
       </div>
     </section>
 
-    <section class="part dark">
-      <div class="wrap">
-        <h2 class="display">Not tested yet</h2>
-        <p class="lead wide">This is a concept, and no support agent has used it. The guides gave me a direction, but these four questions need real people. I’d start with five.</p>
-        <div class="tests">
-          <section v-for="t in tests" :key="t.q"><h3>{{ t.q }}</h3><p><b>How I’d test it</b>{{ t.how }}</p><p><b>What would change my mind</b>{{ t.change }}</p></section>
-        </div>
-        <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
-      </div>
-    </section>
-
     <section class="wrap part lesson">
       <h2>What I’d tell a friend</h2>
       <WordFill text="Don’t ask how clever the AI is. Ask who notices when it’s wrong, and how easy it is to fix." />
@@ -173,16 +154,11 @@ mark { color: inherit; background: var(--d-ai); padding: 0.05em 0.2em; border-ra
 .rec { background: var(--pop); }
 .slip { margin-block: auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; padding: 1.4rem 1.5rem; background: var(--d-sheet); border-block: 2px dashed var(--ink); font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.6; } .slip small { display: block; font-size: 0.95rem; } .slip p + p { font-weight: 600; line-height: 1.35; }
 
-.dark { background: var(--ink); color: var(--on-ink); padding-block: clamp(4rem, 9vw, 8rem); } .dark :focus-visible { outline-color: var(--pop); }
-.tests { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.tests section { display: grid; gap: 1rem; align-content: start; border-top: 2px solid currentColor; padding-top: 1.1rem; }
-.tests h3 { font: 800 clamp(1.7rem, 2.8vw, 2.75rem)/1.02 var(--display); font-variation-settings: 'wdth' 80; text-wrap: balance; } .tests p { font-size: 1.15rem; text-wrap: pretty; } .tests b { display: block; font-weight: 650; }
-.todo { margin-top: 3rem; padding: 1.25rem 1.5rem; border: 2px dashed currentColor; border-radius: var(--radius); max-width: 52rem; }
 
 .lesson { display: grid; justify-items: center; gap: 2.5rem; text-align: center; } .lesson > h2 { font-size: 1.35rem; font-weight: 600; }
 .credits { font-size: 0.95rem; max-width: 52rem; text-wrap: pretty; } .credits a { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 900px) {
-  .decision, .states, .kit, .tests { grid-template-columns: minmax(0, 1fr); }
+  .decision, .states, .kit { grid-template-columns: minmax(0, 1fr); }
   .decision:nth-child(even) .why { order: 0; } .cell { grid-column: auto; min-height: 0; }
 }
 @media (max-width: 560px) { .slip { grid-template-columns: minmax(0, 1fr); } .decision :deep(.receipt li:not(.total)) { grid-template-columns: minmax(0, 1fr); } }

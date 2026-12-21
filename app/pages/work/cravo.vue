@@ -6,8 +6,6 @@ useSeoMeta({ title: 'Cravo', description, ogImage: '/work/cravo/cover.jpg' })
 useHead({ htmlAttrs: { 'data-project': 'cravo' } })
 
 const { wireframe, setWireframe } = useLook()
-// Shown on your computer only, never on the published site
-const todo = import.meta.dev ? 'Only you can see this box. Run five short usability tests (book a table, cancel it, find your reward), then replace the “Not tested yet” lines with what really happened. “Four of five people found it” is enough.' : ''
 
 // 25 tables of four. Resos counted 2.33 no-shows per 100 bookings, so two seats stay empty.
 const empty = [38, 73]
@@ -68,11 +66,6 @@ const bill = [
     ['Emma, 28, and David, 37', 'Personas from desk research'],
     ['The journey from search to dessert', 'Mapped from the same research'],
     ['A seat feels better than a point', 'A hunch I like'],
-  ] },
-  { head: 'Not tested yet', items: [
-    ['Can people book without help?', 'Five usability tests'],
-    ['Does anyone choose the deposit?', 'Same five people'],
-    ['Do fewer tables stay empty?', 'Needs a real restaurant'],
   ] },
 ]
 const sources = [
@@ -180,8 +173,7 @@ onUnmounted(() => ctx?.revert())
       <div class="wrap pay">
         <div>
           <h2 class="display">The bill, please</h2>
-          <p class="lead">Cravo is a concept, so here’s an honest receipt of what I know, what I’m guessing and what I’d test first.</p>
-          <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
+          <p class="lead">Cravo is a concept, so here’s an honest receipt of what I know and what I’m guessing.</p>
         </div>
         <div class="receipt">
           <CravoSymbol class="stamp" />
@@ -189,7 +181,6 @@ onUnmounted(() => ctx?.revert())
             <h3>{{ b.head }}</h3>
             <ul><li v-for="i in b.items" :key="i[0]"><span>{{ i[0] }}</span><small>{{ i[1] }}</small></li></ul>
           </section>
-          <p class="total"><span>Next on the bill</span><span>Five usability tests</span></p>
         </div>
       </div>
     </section>
@@ -271,8 +262,6 @@ figcaption { margin-top: 1rem; text-align: center; font-weight: 550; text-wrap: 
 .receipt h3 { font: 800 1.7rem/1 var(--display); font-variation-settings: 'wdth' 80; padding-bottom: 0.7rem; border-bottom: 2px dashed currentColor; }
 .receipt li { display: flex; justify-content: space-between; gap: 1.5rem; padding-top: 0.7rem; line-height: 1.35; }
 .receipt li span { font-weight: 600; flex: 1.2; text-wrap: pretty; } .receipt small { font-size: 0.95rem; text-align: right; flex: 1; text-wrap: pretty; }
-.total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; border-top: 2px solid currentColor; padding-top: 1rem; font: 800 1.5rem/1.1 var(--display); font-variation-settings: 'wdth' 80; }
-.todo { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed currentColor; border-radius: var(--radius); }
 
 .lesson { display: grid; justify-items: center; gap: 2.5rem; text-align: center; }
 .lesson > h2 { font-size: 1.35rem; font-weight: 600; }

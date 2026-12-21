@@ -47,7 +47,7 @@ const countries = ['Brazil', 'Japan', 'Netherlands']
         </dl>
       </div>
     </div>
-    <p class="fine">The spoken text is what the code provides. The exact words and order differ between screen readers, and I haven’t tested with one yet.</p>
+    <p class="fine">The spoken text is what the code provides. The exact words and order differ between screen readers.</p>
   </section>
 </template>
 

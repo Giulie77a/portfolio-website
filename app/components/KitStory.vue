@@ -1,7 +1,6 @@
 <script setup lang="ts">
-/** The end of the case study: decisions, measurements and what nobody has tested yet. */
+/** The end of the case study: decisions and measurements. */
 withDefaults(defineProps<{ part: 'decisions' | 'results' }>(), {})
-const todo = import.meta.dev ? 'Only you can see this box. Check that the role text is right. Import the token file into an empty Penpot file and tell Claude if it worked. Then run five short tests, with at least one person who uses a screen reader or only a keyboard, and replace the “Not tested yet” lines with what really happened.' : ''
 
 // Measured on 21 December 2026 on the contact step, in Chrome, at 1440 px, for all three brands
 const rows = [
@@ -13,11 +12,6 @@ const rows = [
   { what: 'Errors explained in words', bare: '0 of 2', kit: '2 of 2' },
   { what: 'Keyboard traps', bare: 'None', kit: 'None' },
   { what: 'You can finish without a mouse', bare: 'No', kit: 'Yes' },
-]
-const known = [
-  { head: 'Checked', lean: 0, items: ['The contrast maths, with 15 automatic tests', 'A fix for every one of 216 brand colours, on all three pages', 'The whole checkout, using only the keyboard'] },
-  { head: 'My opinion', lean: 0.45, items: ['Changing the words on a button is kinder than changing its colour', 'Below 44 px deserves a tip, even though 24 px is allowed', 'Eight components are enough for one checkout'] },
-  { head: 'Not tested yet', lean: 1, items: ['Do people understand the level without explanation?', 'Do they trust a fix they didn’t choose?', 'What does the checkout sound like in a real screen reader?'] },
 ]
 </script>
 
@@ -71,16 +65,6 @@ const known = [
         <p><b>How I measured</b>On 21 December 2026, in Chrome on a 1440 px screen, with axe and a small script. “Hard to read” means below 4.5:1. The smallest size with the kit is the bank’s, the most compact brand. I built the bad version myself, so it shows common mistakes, not an average shop.</p>
       </div>
     </section>
-
-    <section class="unknown">
-      <div class="wrap">
-        <h2 class="display">What’s still off balance</h2>
-        <p class="lead">The kit is designed to meet WCAG 2.2 AA. Meeting a rule isn’t the same as working for people, and nobody outside this project has tried it yet.</p>
-        <div class="known"><section v-for="k in known" :key="k.head"><KitVial :lean="k.lean" /><h3>{{ k.head }}</h3><ul><li v-for="i in k.items" :key="i">{{ i }}</li></ul></section></div>
-        <p class="next"><b>What I’d do next:</b> ask five people to break the kit, fix it and finish the checkout. At least one would use a screen reader or only a keyboard every day.</p>
-        <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -105,10 +89,6 @@ th, td { text-align: left; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1.5px s
 thead th { font: 800 clamp(1.15rem, 2.2vw, 2rem)/1 var(--display); font-variation-settings: 'wdth' 80; border-bottom: 2px solid var(--ink); }
 .how { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2.5rem; } .how p { font-size: 1.15rem; text-wrap: pretty; } .how b { display: block; font-weight: 650; } a { text-decoration: underline; text-underline-offset: 0.2em; }
 
-.unknown { margin-top: var(--gap-section); background: var(--ink); color: var(--on-ink); padding-block: clamp(4rem, 9vw, 8rem); }
-.known { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); } .known .vial { color: var(--ink); font-size: 1.4rem; }
-.known h3 { margin-top: 1.5rem; font: 800 2rem/1 var(--display); font-variation-settings: 'wdth' 80; } .known li { padding-top: 0.9rem; margin-top: 0.9rem; border-top: 1.5px solid currentColor; font-size: 1.1rem; text-wrap: pretty; }
-.next { margin-top: 3rem; max-width: 46rem; font-size: 1.25rem; text-wrap: pretty; } .todo { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed currentColor; border-radius: var(--radius); max-width: 44rem; }
-@media (max-width: 900px) { .decision, .how, .known { grid-template-columns: minmax(0, 1fr); } .decision:nth-child(2) .why { order: 0; } .known { gap: 3rem; } }
+@media (max-width: 900px) { .decision, .how { grid-template-columns: minmax(0, 1fr); } .decision:nth-child(2) .why { order: 0; } }
 @media (max-width: 480px) { .tree ul { gap: 0.35rem; } .tree li { font-size: 0.875rem; } th, td { padding-right: 0.5rem; } td { width: 27%; } td:last-child, th:last-child { padding-left: 0.6rem; } }
 </style>

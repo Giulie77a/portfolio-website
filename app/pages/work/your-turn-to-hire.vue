@@ -6,8 +6,6 @@ useSeoMeta({ title: 'Your turn to hire', description, ogImage: '/work/hire/cover
 useHead({ htmlAttrs: { 'data-project': 'hire' } })
 
 const { wireframe, setWireframe } = useLook()
-// Shown on your computer only, never on the published site
-const todo = import.meta.dev ? 'Only you can see this box. To add here if you can find out: did the app launch, how many people use it, or one sentence from the client or a developer.' : ''
 const img = (n: string) => `/work/hire/${n}.webp`
 
 const steps = [
@@ -163,7 +161,6 @@ const turns = [
         <li><img :src="img('2025-form')" alt="The first form for adding a new role, one long page of fields" width="410" height="842" loading="lazy"><span>First version, new role</span></li>
         <li><img :src="img('2025-matches')" alt="The first matches screen" width="410" height="842" loading="lazy"><span>First version, matches</span></li>
       </ul>
-      <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
     </section>
 
     <section class="wrap part lesson">
@@ -233,7 +230,6 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; text-align: center; }
 .sketch img { border-radius: 1.25rem; box-shadow: inset 0 0 0 1px var(--ink); }
 :root[data-wireframe] :is(figure, .shelf) img { filter: grayscale(1); }
 
-.todo { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed var(--ink); border-radius: var(--radius); max-width: 44rem; }
 
 .lesson { display: grid; justify-items: center; gap: 2.5rem; text-align: center; }
 .lesson > h2 { font-size: 1.35rem; font-weight: 600; }

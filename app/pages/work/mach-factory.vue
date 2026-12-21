@@ -6,8 +6,6 @@ useSeoMeta({ title: 'Mach Factory', description, ogImage: '/work/mach-factory/co
 useHead({ htmlAttrs: { 'data-project': 'mach' } })
 
 const { wireframe, setWireframe } = useLook()
-// Shown on your computer only, never on the published site
-const todo = import.meta.dev ? 'Only you can see this box. To add here if you have it: one line of feedback from the agency, or a photo of the real cards or flag in use.' : ''
 const img = (n: string) => `/work/mach-factory/${n}`
 
 const candidates = [
@@ -106,7 +104,6 @@ onUnmounted(() => {
         <figure><img :src="img('2025-stationery.jpg')" alt="The first stationery: white cards and letterhead with a pale green gear, and the website on a phone" width="1500" height="1125" loading="lazy"><figcaption>First version, stationery and website</figcaption></figure>
         <figure><img :src="img('2025-flag.jpg')" alt="The first event flag: white on top with the logo, overlapping green gears below" width="1500" height="1125" loading="lazy"><figcaption>First version, event flag</figcaption></figure>
       </div>
-      <p v-if="todo" class="todo"><b>Note to self</b> {{ todo }}</p>
     </section>
 
     <section class="wrap part lesson">
@@ -179,7 +176,6 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; }
 .pieces { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .firsts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
 .firsts img { width: 100%; height: auto; border-radius: var(--radius); }
-.todo { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed var(--ink); border-radius: var(--radius); max-width: 44rem; }
 
 .lesson { display: grid; justify-items: center; gap: 2.5rem; text-align: center; }
 .lesson > h2 { font-size: 1.35rem; font-weight: 600; }
